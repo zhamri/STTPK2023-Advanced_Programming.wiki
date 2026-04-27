@@ -53,3 +53,81 @@ Students should be able to:
 - Removing duplicate records from datasets
 - Tag systems
 
+### 🛠️ Hands-on Activity
+Activity: Unique Item Checker
+
+Scenario:
+You are building a system to store product names that disallow duplicates.
+
+#### Task 1: Create a Set
+```java
+Set<String> products = new HashSet<>();
+```
+
+#### Task 2: Add Items
+```java
+products.add("Apple");
+products.add("Banana");
+products.add("Apple"); // duplicate
+```
+
+#### Task 3: Display Output
+```java
+System.out.println(products);
+```
+Expected Output
+```
+[Apple, Banana]
+```
+
+#### Task 4: Check Existence
+```java
+System.out.println(products.contains("Apple"));
+```
+
+#### Task 5: Remove Item
+```java
+products.remove("Banana");
+```
+
+### Challenge Task (C4 Level)
+Students must:
+1. Compare output using:
+   - HashSet
+   - LinkedHashSet
+   - TreeSet
+2. Explain:
+   - Why duplicates are removed
+   - Why is the order different
+   - Which implementation is best for:
+   - performance
+   - ordering
+   - sorting
+
+### 📚 Suggested Readings
+1. https://docs.oracle.com/javase/8/docs/api/java/util/Collection.html
+1. https://docs.oracle.com/javase/8/docs/api/java/util/Set.html
+1. https://www.w3schools.com/Java/java_set.asp
+1. https://www.geeksforgeeks.org/java/set-in-java/
+1. https://en.wikipedia.org/wiki/Java_collections_framework
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
