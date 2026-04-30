@@ -118,6 +118,12 @@ System.out.println("Ali's marks: " + marks.get("Ali"));
 marks.remove("Abu");
 ```
 
+### Note
+1. HashMap stores data in key-value pairs
+1. Keys must be unique, but values can be duplicated
+1. If the same key is inserted again, the value will be updated (overwritten)
+1. Order is NOT guaranteed
+
 ### Challenge Task (C4 Level)
 Students must:
 1. Compare:
