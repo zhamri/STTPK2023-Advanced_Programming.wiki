@@ -1,48 +1,75 @@
-### Goal
+## Goal
+To introduce students to lambda expressions and functional programming concepts in Java, enabling them to write concise, modern, and efficient code using functional interfaces, predefined functional interfaces, and method references.
 
-To introduce students to functional programming concepts in Java, focusing on the use of lambda expressions and method references to write more concise, readable, and expressive code, especially when working with collections and streams.
+## 🎯 Learning Objectives
 
-### 🎯 Learning Objectives
 Students should be able to:
-1. Explain the concept of functional programming in Java.
-1. Define and use lambda expressions.
-1. Identify and use functional interfaces (e.g., Predicate, Function, Consumer).
-1. Convert traditional code into lambda expressions.
-1. Apply lambda expressions in the Collections and Stream API.
-1. Explain and use method references.
-1. Differentiate between lambda expressions and method references.
-1. Apply functional programming techniques in real-world scenarios.
+1. Explain the concept of lambda expressions in Java.
+1. Understand the principles of functional programming.
+1. Identify and define functional interfaces.
+1. Use lambda expressions to implement functional interfaces.
+1. Apply lambda syntax with different parameter and return types.
+1. Compare traditional anonymous classes with lambda expressions.
+1. Use predefined functional interfaces from the java.util.function package.
+1. Apply:
+   - `Predicate`
+   - `Function`
+   - `Consumer`
+   - `Supplier`
+   - `BiPredicate`
+   - `BiFunction`
+   - `BiConsumer`
+1. Pass lambda expressions as method parameters.
+1. Explain variable capture in lambda expressions.
+1. Use method references for:
+   - Static methods
+   - Instance methods
+   - Constructors
+1. Develop Java applications using functional programming style.
 
 
-### 📌 Topics to Cover
-#### 1. Introduction to Functional Programming
-- What is functional programming?
-- Benefits:
-  - Less boilerplate code
-  - Improved readability
-  - Easier parallel processing
+## 📌 Topics to Cover
 
-#### 2. Functional Interfaces
-- Definition: Interface with one abstract method
-- Common interfaces:
-  - `Predicate<T>` → returns boolean
-  - `Function<T, R>` → takes input, returns output
-  - `Consumer<T>` → performs action
-  - `Supplier<T>` → provides value
-
-#### 3. Lambda Expressions
-Syntax:
-```
-(parameters) -> expression
-```
+### 1. Introduction to Lambda Expressions
+   - Java SE 8 features
+   - Anonymous methods
+   - Functional programming concepts
+   - Advantages of lambda expressions
+### 2. Functional Interfaces
+   - Single Abstract Method (SAM)
+   - `@FunctionalInterface`
+   - Common functional interfaces:
+     - `Comparator`
+     - `Runnable`
+     - `ActionListener`
 
 Example:
 ```java
+@FunctionalInterface
+interface Checker {
+    boolean test(Person p);
+}
+```
+
+### 3. Lambda Expression Syntax
+
+General syntax:
+```java
+(parameters) -> { body }
+```
+
+Examples:
+```java
+() -> System.out.println("Hello")
+
+s -> System.out.println(s)
+
 (a, b) -> a + b
 ```
 
-#### 4. Converting Traditional Code to Lambda
-Before (Anonymous Class):
+### 4. Traditional vs Lambda Approach
+
+#### Without Lambda
 ```java
 Runnable r = new Runnable() {
     public void run() {
@@ -50,26 +77,59 @@ Runnable r = new Runnable() {
     }
 };
 ```
-After (Lambda):
+
+#### With Lambda
 ```java
 Runnable r = () -> System.out.println("Hello");
 ```
 
-#### 5. Using Lambda with Collections
+### 5. Using Lambda with Collections
 ```java
 List<String> names = List.of("Ali", "Abu", "Siti");
 
 names.forEach(name -> System.out.println(name));
 ```
 
-#### 6. Stream API with Lambda
+### 6. Functional Programming with Lambda
+   - Passing functions as method parameters
+   - Filtering collections
+   - Code reusability
+
+Example:
 ```java
-names.stream()
-     .filter(n -> n.startsWith("A"))
-     .forEach(System.out::println);
+printBy(people, p -> p.getAge() > 25);
 ```
 
-#### 7. Method References
+### 7. Variable Capture in Lambda
+- Local variables
+- Instance variables
+- Static variables
+- Effectively final variables
+
+### 8. Predefined Functional Interfaces
+Predicate
+```java
+Predicate<Integer> p = n -> n > 0;
+```
+Function
+```java
+Function<String, Integer> f = s -> s.length();
+```
+Consumer
+```java
+Consumer<String> c = s -> System.out.println(s);
+```
+Supplier
+```java
+Supplier<Integer> s = () -> new Random().nextInt(10);
+```
+BiFunction
+```java
+BiFunction<String, String, Integer> bf =
+    (a, b) -> a.length() + b.length();
+```
+
+### 9. Method References
 Instead of:
 ```java
 name -> System.out.println(name)
@@ -79,12 +139,20 @@ Use:
 System.out::println
 ```
 
-#### Types of Method References
-1. Static method → `ClassName::methodName`
-1. Instance method → `object::methodName`
-1. Constructor → `ClassName::new`
+Static Method Reference
+```java
+Function<Integer, Double> squareRoot = Math::sqrt;
+```
+Instance Method Reference
+```java
+Consumer<String> display = myClass::print;
+```
+Constructor Reference
+```java
+BiFunction<Integer, String, Student> s = Student::new;
+```
 
-#### 8. Lambda vs Method Reference
+## Lambda vs Method Reference
 
 | Feature     | Lambda Expression | Method Reference    |
 | ----------- | ----------------- | ------------------- |
@@ -93,67 +161,105 @@ System.out::println
 | Use Case    | Complex logic     | Simple method calls |
 
 
-#### 9. Real-world Applications
+## Real-world Applications
 - Filtering data (students, products)
 - Processing collections
 - Event handling
 - Parallel data processing
 
 
-### 🛠️ Hands-on Activity
-Activity: Student Name Filter System
+## 🛠️ Hands-on Activity
 
-Scenario:
-Filter and display student names that start with a specific letter.
+### Activity 1: Simple Lambda Expression
 
-#### Task 1: Create List
+Students create lambda expressions for:
+- Printing messages
+- Performing arithmetic operations
+
+Example:
 ```java
-List<String> names = List.of("Ali", "Abu", "Siti", "Amin");
+(a, b) -> a + b
 ```
 
-#### Task 2: Use Lambda to Filter
+---
+
+### Activity 2: Comparator with Lambda
+
+Students develop a program that:
+- Creates a `Person` list
+- Sorts the list by:
+  - Name
+  - Age
+
+Using:
+- `Comparator`
+- Lambda expressions
+
+---
+
+### Activity 3: Filtering Data with Functional Interface
+
+Students create:
+- Custom functional interface `Checker`
+- Lambda expressions for filtering students
+
+Example:
 ```java
-names.stream()
-     .filter(name -> name.startsWith("A"))
-     .forEach(name -> System.out.println(name));
-```
-Expected Output
-```
-Ali
-Abu
-Amin
+p -> p.getAge() > 20
 ```
 
-#### Task 3: Use Method Reference
-```java
-names.forEach(System.out::println);
-```
+---
 
-#### Task 4: Use Functional Interface
-```java
-Predicate<String> startsWithA = s -> s.startsWith("A");
+### Activity 4: Using Predicate and Function
 
-names.stream()
-     .filter(startsWithA)
-     .forEach(System.out::println);
-```
+Students implement:
+- Number validation using `Predicate`
+- String length calculation using `Function`
 
-### Challenge Task (C4 Level)
-Students must:
-- Convert traditional loop into a lambda
-- Use Function to transform data (e.g., lowercase → uppercase)
-- Explain:
-  - When to use lambda
-  - When to use method reference
+---
 
-### 📚 Suggested Readings
+### Activity 5: Consumer and Supplier
+
+Students create programs that:
+- Display messages using `Consumer`
+- Generate random numbers using `Supplier`
+
+---
+
+### Activity 6: Method References
+
+Students convert lambda expressions into:
+- Static method references
+- Object method references
+- Constructor references
+
+---
+
+Activity 7: Student Management Mini System
+
+Students develop a Java application that:
+- Stores student data in `ArrayList`
+- Uses lambda expressions to:
+  - Filter students
+  - Sort students
+  - Display selected students
+
+---
+
+### Activity 8: Variable Capture Demonstration
+
+Students create a program showing:
+- Access to instance variables
+- Access to static variables
+- Restrictions on local variables in lambda expressions
+
+---
+
+## 📚 Suggested Readings
 1. https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions.html
+1. https://www.w3schools.com/java/java_lambda.asp
 1. https://www.tutorialspoint.com/java/java-lambda-expressions.htm
-1. https://www.geeksforgeeks.org/java/lambda-expressions-java-8/
-1. https://devcookies.medium.com/a-complete-guide-to-lambda-expressions-in-java-0aea2e1cea42
-
-
-
-
-
+1. https://docs.oracle.com/javase/tutorial/java/javaOO/methodreferences.html
+1. https://www.baeldung.com/java-method-references
+1. https://www.tutorialspoint.com/java/java_method_references.htm
 
