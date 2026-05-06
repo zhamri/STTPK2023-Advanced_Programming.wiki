@@ -17,15 +17,15 @@ Students should be able to:
 
 
 ## 📌 Topics to Cover
-1. Introduction to File Processing
+### 1. Introduction to File Processing
    - Persistent data
    - Secondary storage devices
    - File concepts
-1. Types of Files
+### 2. Types of Files
    - Text files
    - Binary files
    - Differences between text and binary storage
-1. The `File` Class
+### 3. The `File` Class
    - Creating `File` objects
    - Absolute vs relative paths
    - Common file methods:
@@ -37,29 +37,29 @@ Students should be able to:
      - `canWrite()`
      - `getName()`
      - `list()`
-1. `JFileChooser`
+### 4. `JFileChooser`
    - Opening file chooser dialog
    - Selecting files and directories
-1. Java I/O Streams
+### 5. Java I/O Streams
    - Input streams
    - Output streams
    - Byte-oriented vs character-oriented streams
-1. Binary File Processing
+### 6. Binary File Processing
    - `FileInputStream`
    - `FileOutputStream`
    - Reading and writing byte arrays
-1. Data-Level Binary File Processing
+### 7. Data-Level Binary File Processing
    - `DataInputStream`
    - `DataOutputStream`
    - Writing and reading primitive data types
-1. Text File Processing
+### 8. Text File Processing
    - `FileReader`
    - `FileWriter`
    - `BufferedReader`
    - `PrintWriter`
    - `Scanner`
-1. Appending Data to Files
-1. Exception Handling in File Processing
+### 9. Appending Data to Files
+### 10. Exception Handling in File Processing
    - `IOException`
    - `FileNotFoundException`
 
